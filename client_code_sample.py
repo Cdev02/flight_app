@@ -1,12 +1,11 @@
 
-import json, socket, ssl, sys, time, zlib
+import json, socket, ssl, sys, time, zlib, os
+from datalake_client import DataLakeClient
 
-
-username = "Cdev022"
-apikey = "c7eb85b552fcc655acaf9a13296c72a68b8b7a46"
+username = os.getenv("USERNAME_APP")
+apikey = os.getenv("API_KEY")
 compression = None        # set to "deflate", "decompress", or "gzip" to enable compression
-servername = "firehose.flightaware.com"
-
+servername = os.getenv("SERVERNAME")
 
 class InflateStream:
    "A wrapper for a socket carrying compressed data that does streaming decompression"
@@ -48,10 +47,10 @@ class InflateStream:
 
 
 # function to parse JSON data:
-def parse_json( str ):
+def parse_json( str_content ):
    try:
        # parse all data into dictionary decoded:
-       decoded = json.loads(str)
+       decoded = json.loads(str_content)
        print(decoded)
 
        # compute the latency of this message:
@@ -60,10 +59,26 @@ def parse_json( str ):
        print("diff = {0:.2f} s\n".format(diff))
    except (ValueError, KeyError, TypeError):
        print("JSON format error: ", sys.exc_info()[0])
-       print(str)
+       print(str_content)
        #print(traceback.format_exc())
-   return;
+   return
 
+def initialize_datalake():
+   datalake_client = DataLakeClient(credentials={
+   "tenant_id":os.getenv("TENANT_ID"),\
+   "client_id":os.getenv("CLIENT_ID"),\
+   "client_secret":os.getenv("CLIENT_SECRET")
+   })
+
+   datalake_container_client = datalake_client.get_container_client(
+      account_url="https://firstdatalakecdmr.dfs.core.windows.net/", 
+      container_name="flight-aware-app")
+   return datalake_container_client
+
+
+def upload_to_datalake(container_client, dir_name):
+   
+   
 # Create socket
 sock = socket.socket(socket.AF_INET)
 # Create a SSL context with the recommended security settings for client sockets, including automatic certificate verification
