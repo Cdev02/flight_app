@@ -5,16 +5,6 @@ from io import BytesIO, StringIO
 from azure.storage.filedatalake import DataLakeServiceClient, FileSystemClient
 from azure.identity import ClientSecretCredential
 
-# credential = ClientSecretCredential(tenant_id="278f9daa-f3ae-4f79-9891-b92f2dc4010c", 
-#                                     client_id="f14eeaed-c28f-4810-8fc5-df895e9f40d6",
-#                                     client_secret="nS88Q~lzNHu8Eo1A1EEvJoP5XaxCY1GoBy2RQbEO")
-
-# service = DataLakeServiceClient(account_url="https://firstdatalakecdmr.dfs.core.windows.net/", credential=credential)
-
-# cont_client = service.get_file_system_client("flight-aware-app")
-
-# dir_client = cont_client.get_directory_client("data1")
-
 class DataLakeClient:
     def __init__(self, credentials: Dict[str,str]) -> None:
         tenant_id : str = credentials.get("tenant_id", "")

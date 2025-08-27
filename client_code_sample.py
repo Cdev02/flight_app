@@ -63,20 +63,16 @@ def parse_json( str_content ):
        #print(traceback.format_exc())
    return
 
-def initialize_datalake():
+#function to initialize datalake client
+def initialize_datalake() -> DataLakeClient:
    datalake_client = DataLakeClient(credentials={
-   "tenant_id":os.getenv("TENANT_ID"),\
-   "client_id":os.getenv("CLIENT_ID"),\
-   "client_secret":os.getenv("CLIENT_SECRET")
+   "tenant_id":os.getenv("TENANT_ID", ""),\
+   "client_id":os.getenv("CLIENT_ID", ""),\
+   "client_secret":os.getenv("CLIENT_SECRET", ""),
+   "account_url": os.getenv("ACCOUNT_URL", "")
    })
 
-   datalake_container_client = datalake_client.get_container_client(
-      account_url="https://firstdatalakecdmr.dfs.core.windows.net/", 
-      container_name="flight-aware-app")
-   return datalake_container_client
-
-
-def upload_to_datalake(container_client, dir_name):
+   return datalake_client
    
    
 # Create socket
